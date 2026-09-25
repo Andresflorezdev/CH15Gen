@@ -1,0 +1,55 @@
+Parte 1 — Los datos del cliente
+¿Qué tipo de dato representa algo que solo puede ser verdadero o falso?
+
+
+Respuesta: El tipo de dato Booleano (Boolean). Sus únicos valores posibles son true (verdadero) o false (falso).
+¿Cuáles de estas variables van a cambiar durante el programa y cuáles no? ¿Cómo decide esto si usas let o const?
+
+
+Respuesta:
+No cambian (const): El nombre del cliente y la ciudad de entrega son datos fijos durante el flujo de una misma orden, por lo que se declaran con const.
+Pueden cambiar (let): El estado de la suscripción a Rappi Prime o el estado de la orden pueden variar en el tiempo (por ejemplo, si el cliente activa o cancela la suscripción durante la sesión), por lo que se declaran con let.
+Parte 2 — Los productos del pedido
+Cuando tienes una lista ordenada de cosas del mismo tipo, ¿qué estructura de datos usas: un arreglo o un objeto?
+
+
+Respuesta: Un Arreglo (Array). Es la estructura ideal para almacenar listas de elementos en un orden específico mediante índices numéricos.
+¿Cómo se agrega al final, cómo se quita el último y cómo se cuenta cuántos hay en un arreglo?
+
+
+Agregar al final: Método .push("nuevoProducto").
+Quitar el último: Método .pop().
+Contar elementos: Propiedad .length.
+¿En qué número empieza a contar un arreglo para imprimir el primer producto?
+
+
+Respuesta: Los arreglos en JavaScript utilizan índice cero (Zero-based indexing). Por lo tanto, el primer elemento está en la posición 0 (ejemplo: listaProductos[0]).
+Parte 3 — El pedido completo como una ficha
+Cuando una cosa tiene varias características CON NOMBRE (cliente, ciudad, estado...), ¿qué estructura usas?
+
+
+Respuesta: Un Objeto (Object). Permite agrupar información estructurada mediante pares de clave: valor.
+¿Cómo accedes a una característica por su nombre y cómo cambias el valor de una característica existente?
+
+
+Acceder: Mediante la notación de punto, por ejemplo: pedido.cliente.
+Cambiar valor: Asignando un nuevo valor con el operador =, por ejemplo: pedido.estado = "En camino".
+Reto de anidación: ¿Cómo se accede al primer producto si la lista está DENTRO del pedido?
+
+
+Respuesta: Se encadenan la notación de punto para el objeto y los corchetes para el arreglo: pedido.productos[0].
+Parte 4 — El cobro y la trampa
+¿Por qué sumando "20000" (texto) y 3500 (número) el resultado NO da 23500 y qué imprime?
+
+
+Respuesta: Imprime "200003500". Ocurre porque en JavaScript el operador + funciona de dos formas: realiza una suma si ambos operandos son numéricos, pero realiza una concatenación (unión de texto) si al menos uno de los operandos es una cadena de texto (String).
+¿Por qué la propina la guardaste como const y no como let?
+
+
+Respuesta: Porque el porcentaje de propina sugerida (por ejemplo, 0.10 para el 10%) es una tasa estándar y fija que no debe ser reasignada ni cambiar su valor durante la ejecución del cálculo. Usar const asegura que este valor no sufra modificaciones accidentales.
+¿Qué tipo de dato tenía el subtotal cuando dio mal el resultado, y qué tipo necesitabas?
+
+
+Tipo inicial (erróneo): String (cadena de texto).
+Tipo necesario: Number (numérico).
+Solución: Se debe convertir el texto a número usando la función Number() o parseInt() antes de efectuar la operación matemática (ejemplo: Number(subtotalTexto) + domicilio).
