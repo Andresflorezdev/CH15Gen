@@ -1,4 +1,4 @@
-package Mj1_metodos;
+package mj1_metodos;
 
 public class dividirEntre {
 }
