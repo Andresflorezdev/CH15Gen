@@ -1,4 +1,8 @@
-package Mj4_herencia.polimorfismo;
+package mj4_herencia.polimorfismo;
 
-public class PagoPSE {
+public class PagoPSE extends MetodoPago{
+    @Override
+    public void procesar() {
+        System.out.println("Pagando con PSE");
+    }
 }
