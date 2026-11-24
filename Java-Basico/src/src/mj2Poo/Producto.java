@@ -1,4 +1,4 @@
-package Mj2Poo;
+package mj2Poo;
 
 public class Producto {
     String nombre;
