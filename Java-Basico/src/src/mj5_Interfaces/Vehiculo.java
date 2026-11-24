@@ -1,4 +1,4 @@
-package mj5_Interfaces.ejemploCarro;
+package mj5_Interfaces;
 
 public abstract class Vehiculo {
     protected String marca;

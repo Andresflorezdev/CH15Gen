@@ -1,4 +1,6 @@
-package mj5_Interfaces;
+package mj5_Interfaces.ejemploCarro;
+
+import mj5_Interfaces.Vehiculo;
 
 public class Carro extends Vehiculo {
 
