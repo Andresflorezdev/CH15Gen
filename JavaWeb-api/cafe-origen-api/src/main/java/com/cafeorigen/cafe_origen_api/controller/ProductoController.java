@@ -4,6 +4,7 @@ import com.cafeorigen.cafe_origen_api.dto.ProductoRequest;
 import com.cafeorigen.cafe_origen_api.dto.ProductoResponse;
 import com.cafeorigen.cafe_origen_api.model.Producto;
 import com.cafeorigen.cafe_origen_api.service.ProductoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,7 +42,7 @@ public class ProductoController {
     }
 
     @PostMapping
-    public ResponseEntity<ProductoResponse> crear(@RequestBody ProductoRequest request) {
+    public ResponseEntity<ProductoResponse> crear(@Valid @RequestBody ProductoRequest request) {
         Optional<Producto> creado = productoService.crear(request);
         if (creado.isEmpty()) {
             return ResponseEntity.badRequest().build();
@@ -50,7 +51,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @RequestBody ProductoRequest request) {
+    public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest request) {
         Optional<Producto> actualizado = productoService.actualizar(id, request);
         if (actualizado.isEmpty()) {
             return ResponseEntity.notFound().build();
