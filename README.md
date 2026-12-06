@@ -2,7 +2,7 @@
 
 Repositorio de ejercicios, prácticas y proyectos desarrollados durante el **Bootcamp de Desarrollo de Software de Generation Colombia**.
 
-El contenido está organizado por etapas de aprendizaje y cubre fundamentos de JavaScript, programación en Java, desarrollo de interfaces web, pruebas automatizadas y construcción de una API REST con Spring Boot y PostgreSQL.
+El contenido está organizado por etapas de aprendizaje y cubre fundamentos de JavaScript, programación en Java, desarrollo de interfaces web, pruebas automatizadas y dos APIs REST independientes con Spring Boot y PostgreSQL.
 
 ## Índice
 
@@ -11,12 +11,12 @@ El contenido está organizado por etapas de aprendizaje y cubre fundamentos de J
 - [Fundamentos de JavaScript](#fundamentos-de-javascript)
 - [Java básico](#java-básico)
 - [Desarrollo web con JavaScript](#desarrollo-web-con-javascript)
-- [API REST con Spring Boot](#api-rest-con-spring-boot)
+- [APIs REST con Spring Boot](#apis-rest-con-spring-boot)
 - [Requisitos generales](#requisitos-generales)
 - [Cómo empezar](#cómo-empezar)
 - [Pruebas](#pruebas)
 - [Arquitectura del proyecto web café-origen](#arquitectura-del-proyecto-web-café-origen)
-- [Arquitectura de la API](#arquitectura-de-la-api)
+- [Arquitectura de las APIs](#arquitectura-de-las-apis)
 - [Estado del proyecto](#estado-del-proyecto)
 
 ## Tecnologías
@@ -30,10 +30,12 @@ El contenido está organizado por etapas de aprendizaje y cubre fundamentos de J
 | Node.js | Ejecución de JavaScript y entorno de pruebas |
 | Jest | Pruebas unitarias |
 | Java 17 | Ejercicios de sintaxis, POO y colecciones |
-| Spring Boot 4 | Construcción de la API REST |
+| Spring Boot 4 | Construcción de las APIs REST |
 | Spring Data JPA | Persistencia de entidades |
 | PostgreSQL | Base de datos relacional |
 | Maven | Compilación y gestión de dependencias Java |
+| Spring Security y JWT | Autenticación y autorización de la API de Boletería Central |
+| Springdoc OpenAPI | Documentación interactiva de las APIs |
 
 ## Estructura del repositorio
 
@@ -48,8 +50,12 @@ CH15Gen/
 │   ├── cafe-origen-bootstrap/
 │   ├── LocalStorage/
 │   └── Testing/
+├── backend/
+│   └── boleteria-api-base/
+│       └── API REST de eventos, usuarios y boletas
 └── JavaWeb-api/
     └── cafe-origen-api/
+        └── API REST de productos y categorías de Café Origen
 ```
 
 Cada carpeta representa una etapa o práctica distinta. Los ejercicios están pensados para ejecutarse de forma independiente y no dependen de un único punto de entrada global.
@@ -230,114 +236,103 @@ JavaScriptWeb-1/LocalStorage/index.html
 JavaScriptWeb-1/interactuandoConHtml/index.html
 ```
 
-## API REST con Spring Boot
+## APIs REST con Spring Boot
 
-El proyecto `JavaWeb-api/cafe-origen-api` implementa una API REST para productos y categorías.
+El repositorio contiene dos APIs independientes. Ambas usan Java 17, Spring Boot, Spring Data JPA, PostgreSQL, Maven Wrapper y Springdoc OpenAPI. Cada una debe configurarse y ejecutarse desde su propia carpeta; por defecto ambas usan el puerto `8080`, así que ejecútalas por separado o asigna un puerto distinto a una de ellas.
 
-La aplicación utiliza Spring MVC, Spring Data JPA, PostgreSQL y documentación OpenAPI.
+### Café Origen: productos y categorías
 
-### Dependencias principales
+`JavaWeb-api/cafe-origen-api` expone operaciones CRUD para productos y consulta de categorías.
 
-- `spring-boot-starter-webmvc`
-- `spring-boot-starter-data-jpa`
-- `spring-boot-starter-webmvc-test`
-- `spring-boot-devtools`
-- `postgresql`
-- `springdoc-openapi-starter-webmvc-ui`
+#### Configuración y ejecución
 
-### Requisitos
+Requiere JDK 17 y PostgreSQL. Crea la base de datos `cafe_origen` y revisa la conexión en `src/main/resources/application.properties`. Configura allí las credenciales locales; no publiques contraseñas reales.
 
-- Java 17
-- Maven, incluido el Maven Wrapper del proyecto
-- PostgreSQL
-
-### Configuración de PostgreSQL
-
-La configuración se encuentra en:
-
-```text
-src/main/resources/application.properties
-```
-
-Configura una base de datos PostgreSQL y ajusta las propiedades de conexión:
-
-```properties
-spring.application.name=cafe-origen-api
-spring.datasource.url=jdbc:postgresql://localhost:5432/cafe_origen
-spring.datasource.username=TU_USUARIO
-spring.datasource.password=TU_PASSWORD
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-```
-
-Para evitar almacenar credenciales locales en el repositorio, también puedes utilizar variables de entorno o un perfil específico de Spring.
-
-### Ejecución
-
-Linux o macOS:
-
-```bash
-cd JavaWeb-api/cafe-origen-api
-./mvnw spring-boot:run
-```
-
-Windows:
+Desde la raíz del repositorio:
 
 ```powershell
 cd JavaWeb-api/cafe-origen-api
 .\mvnw.cmd spring-boot:run
 ```
 
-Alternativamente, si Maven está instalado globalmente:
+En Linux o macOS:
 
 ```bash
 cd JavaWeb-api/cafe-origen-api
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
-Por defecto, la API se inicia en:
+La API queda disponible en `http://localhost:8080`.
 
-```text
-http://localhost:8080
-```
+#### Endpoints
 
-### Endpoints de productos
-
-| Método | Ruta | Respuesta o efecto |
+| Método | Ruta | Descripción |
 |---|---|---|
-| `GET` | `/api/productos` | Lista todos los productos |
-| `GET` | `/api/productos/{id}` | Busca un producto por ID |
-| `POST` | `/api/productos` | Crea un producto |
-| `PUT` | `/api/productos/{id}` | Actualiza un producto existente |
+| `GET` | `/api/productos` | Lista los productos |
+| `GET` | `/api/productos/{id}` | Consulta un producto |
+| `POST` | `/api/productos` | Crea un producto asociado a una categoría existente |
+| `PUT` | `/api/productos/{id}` | Actualiza un producto y su categoría |
 | `DELETE` | `/api/productos/{id}` | Elimina un producto |
+| `GET` | `/api/categorias` | Lista las categorías |
 
-### Endpoints de categorías
-
-| Método | Ruta | Respuesta |
-|---|---|---|
-| `GET` | `/api/categorias` | Lista todas las categorías |
-
-### Ejemplo de producto
+Ejemplo de cuerpo para crear o actualizar un producto:
 
 ```json
 {
   "nombre": "Capuchino de la casa",
-  "descripcion": "Espresso de Huila con leche texturizada.",
+  "descripcion": "Espresso con leche texturizada.",
   "precio": 8500,
   "categoriaId": 1
 }
 ```
 
-Los códigos HTTP utilizados incluyen respuestas `200`, `201`, `204`, `400` y `404`, según el resultado de cada operación.
+El nombre es obligatorio y admite hasta 60 caracteres; el precio debe ser mayor que cero y la categoría debe existir. Las categorías solo tienen endpoint de consulta en la implementación actual. Swagger está disponible en `http://localhost:8080/swagger-ui/index.html`.
 
-### Documentación OpenAPI
+### Boletería Central: eventos y boletas
 
-Una vez iniciada la aplicación, la documentación Swagger puede encontrarse en la ruta configurada por Springdoc:
+`backend/boleteria-api-base` permite consultar y administrar eventos, comprar y validar boletas, y registrar e iniciar sesión con cuentas de usuario. Usa JWT y roles para proteger las operaciones.
 
-```text
-http://localhost:8080/swagger-ui/index.html
+#### Configuración y ejecución
+
+Requiere JDK 17 y PostgreSQL. Crea la base de datos `boleteria` y configura la conexión y el secreto JWT en `src/main/resources/application.properties`. Usa un secreto propio y seguro para el entorno local; no reutilices ni publiques secretos de desarrollo.
+
+Desde la raíz del repositorio:
+
+```powershell
+cd backend/boleteria-api-base
+.\mvnw.cmd spring-boot:run
 ```
+
+En Linux o macOS:
+
+```bash
+cd backend/boleteria-api-base
+./mvnw spring-boot:run
+```
+
+La API queda disponible en `http://localhost:8080`; Swagger está en `http://localhost:8080/swagger-ui/index.html`.
+
+#### Endpoints y acceso
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| `POST` | `/api/auth/registro` | Público; crea cuentas con rol `CLIENTE` |
+| `POST` | `/api/auth/login` | Público; devuelve un JWT |
+| `GET` | `/api/usuarios/yo` | Requiere autenticación |
+| `GET` | `/api/eventos` y `/api/eventos/{id}` | Público |
+| `POST`, `PUT`, `DELETE` | `/api/eventos` y `/api/eventos/{id}` | Rol `ADMIN` |
+| `POST` | `/api/boletas` | Requiere autenticación; compra para el usuario del token |
+| `GET` | `/api/boletas/mias` | Requiere autenticación; consulta las boletas del usuario |
+| `POST` | `/api/boletas/{codigo}/validar` | Rol `TAQUILLA` o `ADMIN` |
+
+Para acceder a las rutas protegidas, inicia sesión y envía el token en la cabecera `Authorization: Bearer <token>`. El registro público asigna el rol `CLIENTE`; la API no expone un endpoint para asignar roles administrativos.
+
+#### Reglas principales
+
+- Los eventos deben tener una fecha futura y un aforo positivo.
+- No se venden más boletas que el aforo; las boletas compradas no permiten eliminar el evento ni reducir el aforo por debajo de las ventas.
+- Cada boleta tiene un código único y solo puede validarse una vez.
+- Las contraseñas de las cuentas se almacenan con BCrypt.
 
 ## Requisitos generales
 
@@ -359,7 +354,7 @@ npm --version
 
 - JDK 17
 - IDE compatible con Java
-- Maven para la API
+- Maven Wrapper incluido en cada proyecto de API; no es necesario instalar Maven globalmente
 
 Verifica la instalación:
 
@@ -371,7 +366,7 @@ javac -version
 ### Para PostgreSQL
 
 - PostgreSQL ejecutándose en `localhost:5432`
-- Base de datos `cafe_origen`
+- Crea `cafe_origen` para la API de Café Origen o `boleteria` para Boletería Central
 - Usuario con permisos para leer y modificar tablas
 
 ## Cómo empezar
@@ -406,12 +401,21 @@ npm install
 npm test
 ```
 
-6. Para iniciar la API:
+6. Elige una de las APIs para iniciarla (ambas usan por defecto el puerto `8080`):
 
 ```bash
 cd JavaWeb-api/cafe-origen-api
 ./mvnw spring-boot:run
 ```
+
+Para iniciar Boletería Central en su lugar:
+
+```bash
+cd backend/boleteria-api-base
+./mvnw spring-boot:run
+```
+
+En Windows, desde la raíz del repositorio, usa `.\mvnw.cmd spring-boot:run` dentro de la carpeta de la API elegida.
 
 ## Pruebas
 
@@ -435,20 +439,22 @@ Casos cubiertos:
 - Total final después de descuento.
 - Pedidos vacíos.
 
-### Pruebas Spring Boot
+### Pruebas de las APIs Spring Boot
 
-El módulo API incluye una clase de aplicación de prueba:
+Cada API incluye una prueba de contexto de la aplicación:
 
 ```text
-src/test/java/com/cafeorigen/cafe_origen_api/
+JavaWeb-api/cafe-origen-api/src/test/java/com/cafeorigen/cafe_origen_api/
+backend/boleteria-api-base/src/test/java/co/boleteriacentral/boleteria_api/
 ```
 
-Ejecuta todas las pruebas con Maven:
+Desde la carpeta del proyecto que quieras probar, ejecuta:
 
 ```bash
-cd JavaWeb-api/cafe-origen-api
 ./mvnw test
 ```
+
+En Windows, usa `.\mvnw.cmd test`. Repite el comando dentro de la otra carpeta para ejecutar también sus pruebas.
 
 ## Arquitectura del proyecto web café-origen
 
@@ -478,7 +484,7 @@ La aplicación separa conceptualmente cuatro partes:
 
 Las funciones de negocio pueden mantenerse separadas de la interfaz, como ocurre en el módulo `Testing`, lo que facilita las pruebas unitarias.
 
-## Arquitectura de la API
+## Arquitectura de las APIs
 
 La API sigue una división por responsabilidades basada en el patrón de capas:
 
@@ -499,7 +505,9 @@ DTO
     └── controla los datos de entrada y salida
 ```
 
-Ejemplo de flujo:
+### Café Origen
+
+El recorrido de una operación de productos es:
 
 ```text
 Cliente
@@ -511,16 +519,21 @@ Cliente
   -> Cliente
 ```
 
-### Clases principales
+`ProductoController` gestiona las operaciones HTTP, `ProductoService` contiene la lógica de productos y los repositorios JPA acceden a PostgreSQL. `CategoriaController` consulta categorías directamente mediante `CategoriaRepository`. Los DTO separan los datos de entrada y salida de las entidades.
 
-- `CafeOrigenApiApplication`: punto de entrada de Spring Boot.
-- `ProductoController`: operaciones HTTP de productos.
-- `CategoriaController`: consulta de categorías.
-- `ProductoService`: lógica de creación, búsqueda, actualización y eliminación.
-- `Producto`, `Categoria`: entidades JPA.
-- `ProductoRequest`: datos recibidos al crear o actualizar.
-- `ProductoResponse`, `CategoriaResponse`: datos devueltos al cliente.
-- `ProductoRepository`, `CategoriaRepository`: acceso a datos.
+### Boletería Central
+
+La API también está organizada por capas y agrega autenticación JWT y autorización por roles:
+
+```text
+Cliente
+  -> Controller
+  -> Service
+  -> Repository
+  -> PostgreSQL
+```
+
+Las cuentas nuevas reciben el rol `CLIENTE`; las operaciones de administración de eventos requieren `ADMIN` y la validación de boletas requiere `TAQUILLA` o `ADMIN`. `SecurityConfig` protege las rutas y `TokenService` genera tokens con vencimiento.
 
 ## Estado del proyecto
 
@@ -533,9 +546,11 @@ Actualmente incluye:
 - Interfaz web de Café Origen.
 - Persistencia con almacenamiento del navegador.
 - Pruebas unitarias con Jest.
-- API REST de productos y categorías.
-- Integración preparada para PostgreSQL.
-- Documentación OpenAPI mediante Springdoc.
+- API REST de Café Origen para productos y categorías.
+- API REST de Boletería Central para usuarios, eventos y boletas.
+- Persistencia PostgreSQL en ambos proyectos.
+- Documentación OpenAPI con Springdoc en ambas APIs.
+- Autenticación JWT y autorización por roles en Boletería Central.
 
 ## Contribución
 
